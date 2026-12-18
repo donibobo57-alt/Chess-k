@@ -13,7 +13,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - name: Extraire le projet
-        run: unzip -q -o ChessLens-source.bin
+        run: unzip -q -o "$(find . -name 'ChessLens-source*.bin' | head -1)"
       - name: Moteur Stockfish 19
         env:
           GH_TOKEN: ${{ github.token }}
