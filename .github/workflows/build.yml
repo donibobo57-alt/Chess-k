@@ -12,16 +12,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Extraire le projet et remplacer les fichiers
-        run: |
-          unzip -q ChessLens-source*
-          cp MainActivity.kt ChessLens/app/src/main/java/com/chesslens/MainActivity.kt
-          cp AndroidManifest.xml ChessLens/app/src/main/AndroidManifest.xml
-          cp OverlayService.kt ChessLens/app/src/main/java/com/chesslens/OverlayService.kt
-          cp Winter.kt ChessLens/app/src/main/java/com/chesslens/Winter.kt
-          rm -f ChessLens/app/src/main/res/drawable/ic_chesslens.xml
-          cp ic_chesslens.png ChessLens/app/src/main/res/drawable/ic_chesslens.png
-          rm -f ChessLens/app/src/main/java/com/chesslens/TrainingSetup.kt
+      - name: Extraire le projet
+        run: unzip -q -o ChessLens-source.bin
       - name: Moteur Stockfish 19
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,13 +32,6 @@ jobs:
       - name: Cle de signature fixe
         run: |
           echo "MIIKfgIBAzCCCjQGCSqGSIb3DQEHAaCCCiUEggohMIIKHTCCBGIGCSqGSIb3DQEHBqCCBFMwggRPAgEAMIIESAYJKoZIhvcNAQcBMFcGCSqGSIb3DQEFDTBKMCkGCSqGSIb3DQEFDDAcBAg/Z7cFB31ulgICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEFPqnpQyTrC86mKX1o9mg0+AggPgDBVdIWbW0Si7iUaNPgdW18v3dZ0W1Branx8mPqI5qPHrjDOddJFyWVzxfpJVSWDspEngbo0+5K1o5+Wolzp4nw5Id/oDcOD/+HE1lg+7D/o1ni9bgxzODJg1gojG9rk8OeDzkg3WOw9Mz/IY3ur3k7TQ1DzjnfEGfFfdZc4CDGAacAOFvWlSaQkV5fSFRt6hTDzFZlX6WgZNTauCEwUlWOoUvCfHEvNBqT6WhhLp1lTLUxSqRf35zkHDN0aIhDoUtCz63w6e9b2atIRIRubyQnoYn5X39Gco3TorbAuRACK+mCtKO8iJn7a8rUytgXqNjZZc8YDgTLXHC30vBilPHo//LcxZaEwWKXC+ipMAhk5Xo0pgezlk4JqSwzAqm3NXiAKhKvOdxbI9aR8rt37TBxcwwKPpG8xHry0kSMnqnEc0lCQqp3dNLemw2CNjLllAW8XIZRFtSkrZCJus1fiGacyHnAFc+ENMdaBvimx0b/cqn0Fz8GHKVEe0lHoejPgvhjYZqpTFlnRK8vyrpltOI73KjiXBz+Vcmn9Q9fdcKlZaTIN8HHH6apokWtnUOFKI5YG1lwnWhMTEcHCIJ/zqVtsSaO5PoiPNS/Yx6A8PUhDIAZ4o5BDnnsA1ebHDB4VAVWAZGtsaHJGqvhPvaeL6euFLjUHDCKijyut60thOhD+JN/skMs/NgtPkCp8ESH6osaAMy7qerzSoldYjAKHqIZbCWV3+/8Mj0BPHI8x3N0KLYTjGQzNGj9QouPPYnhh2yhL3MBoX1kddSOpVI5qcFxPzd8pR/lTX04k1ya92wGRCXOjV4lyfJEaTTSXk5i4EOw7wbCKivYAxRM6lAuP+HScoDtg9pJJfG7d3XKwS0RRJXrLnkJBIcLOAYlt1BiQHPyQB/JNefsUrzZl8+Y0Z2mhrvaE35KH18xUMjqu3w8CATMGaM2D4GnXFSxizgcr8Gg/hELXe30PyBOeldJybx5GeldzAvwZtMUKWTloRXM+F3xBrna8Dzuoa0v3cmsaLvRxklHHlKRTVVDXdDQXPLuS94+9CQhQT05+PwPhzyoCxj2VHXN/1Yw780eCeyfA8r7nBcCIeCiHsfKDJa/0jOvYzOC8O8lDO6mTeYvfrXvV/bkzOlI8p1omk/zlkvWqaZwbqJDdn0+PkVXFCSmjFPQajNVYVG7ZV63md+UrwMygfyjQF2TzGs8nwl0zysMfWkH+eX0EYWIaNGgGXPpUZAFApHJw+j+KvRxzbiNdEsmmJ/OjxsFcTqGd4BrAp9TW+frTWbCstXTD77kBB2WlE5staKt4G/JdFtR3QY/0/B04wggWzBgkqhkiG9w0BBwGgggWkBIIFoDCCBZwwggWYBgsqhkiG9w0BDAoBAqCCBTEwggUtMFcGCSqGSIb3DQEFDTBKMCkGCSqGSIb3DQEFDDAcBAi0xguonk9YWgICCAAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEJllNp3SGJFz1HMRUJKeOpoEggTQfUjVEVFpeUapWrWtIxTowv2J0nhsvLD5uyEj9e+nBATCLEfFUfxsVoRfUTC+VRQ/7pgBCWd2NX58x70SjeGbXzrTB0IXHo9m7gAzEI3dwDlZ27OYILXmWLlxvEVLbr9pi3sSLIdHqKXTOpxiouNzJvgTNJJIj1NzIwESdjLnrni/n2jZUndXqSnVKqKOBmj7VBnWSPAOW3bXKWBkppS9F2iQzO6Dfcpv2aGd8i8Ftj5kn4KaK30dIx/+NhYB+BfAarTeJKulhLtDH2M5MnaSy0RAX5QWY4dhCWsNyb7U4B3KqfxBECuFg4IKUjIvU+lcibITp80dWRLOTHkqH35cHa2BvjysF9cp8EAuzFLxTjsTAOx9OFpf0NP0RVY9PbcBXn3RH+8JdNOeIrYuLkLMc8qU3d3n7tPaOD7hdsuw9+ilnQbb8EGO/27C6jCm3QoFSRmwjRrTJvw+Wds+2iCcvGZ0794rJyElEob4a5N7SB2fg5zaatFyzpVlf7rCmjYM+qG/q4jkpV8TZn23YFa9aVfYrfypr3QH5zMBtu//0dzBgSSOpRNUPdPtbXwciO/9vwJv59Cq17hBANU8ChYFtg9UpOQSy+aX8ZGdHfAgDVHSjd4v7QUljuw2YIBHBQYm2lhbqm1L7cew74GeFTgXCG4uw8/kyua8m7uVfDuj7/eiwF2L1G6Enshb50+NXyBmCdAoCSZhzZgLTSwxlrigTyho5XxxHXtG5YgiS7SgScnIzFd9bwFxtLtayG9Nc9gG2NbUi/sTAo3T7MoLyqDcBJ2DWRWmOIVp8JL3gaL70uoTtavuRZPI6RyElmiw8Ilax3aOgBJis66whmb/d2GodbacYlgzRrsMkiSEHpXF7PMnoXGNAZAC82hYRpmZXbGjQ8j6emiQMIuM1j09JOAWy0H3oIQQEq+q0a5hZUit6T0mghcpsShhlCJG6Dga4hfM7HOuRu1irApDvmKINKNA5myz0HEm7HnlNzMEAXVFpQxwDfU+1WfpBghMlVhLOavjUIQoomPhBvkgEDzVs1G18HoV/AwL1kzApU+Oe8NQM8tzxAm/FsQnzt77GZZmzyMiHXyOy06vwNybGyEwLud6EfsPzM+LWDHYMIpvk8sUwG6q2tI6fmRXko7YvyrprQjnvAnRjVTKZKLaXpw31tAJNXjuPdMQLWOQ0UFR+tgqzmeMMe/k/K4z8g/kPzMGc/eMDvm/d8hubGCHJHRiqEUX/U1umbqEUNlLt+AX7Okx1j3e3+UxPwzFweno8ju2hHgVnaY5llVApLbzU82eFEU+1daniwPQ69dfXKWEst0mHc0p5lSxAuF6nyNv9RVXppfbLcASBRYwk7gsqnkqQvvHVYXhX9TiUVc6ap8xd0DgeUXUgCX4ChkJZ2OyJieZ1hKyRsmYoPlQUxcirxqW3gS0lsmp0BNtm1+L/6s3Vpx3ECjNWlT+R8yM2YjvCSGWk3IJzEaT3JOf9OYNnZN9EIxqQKrmR3ky18DFvI0ROQ3wRBI7yWcQGHAS30NtdQyjPhVQMudFMGFbcGZUHxXSreQZt/3X+0a1jm20lqh1u9OWMVgRuza257eaZCoBVKSAMPO32RgN0b4Vy2QZi80GVbCo0OIKMjVr7RKL0mC9jwOYy/MxVDAjBgkqhkiG9w0BCRUxFgQUEH9KmXYRkEfHE03ig6yPOP5VRo4wLQYJKoZIhvcNAQkUMSAeHgBhAG4AZAByAG8AaQBkAGQAZQBiAHUAZwBrAGUAeTBBMDEwDQYJYIZIAWUDBAIBBQAEIE/0ix0sCPEZy0gyPGm8ctxKAn5nzvHMlCsYNK6KXGhtBAgpgY23xBqGlAICCAA=" | base64 -d > ChessLens/debug.keystore
-      - name: Supprimer la mise a jour et changer le titre
-        run: |
-          sed -i 's/static void updates(Activity a){/static void updates(Activity a){ if(true)return;/' ChessLens/app/src/main/java/com/chesslens/Edition.java
-          cd ChessLens/app/src/main
-          sed -i 's/ChessLens\([ "]\)/Chess Vision\1/g' java/com/chesslens/MainActivity.kt java/com/chesslens/LaunchIntro.kt java/com/chesslens/ScreenCaptureService.kt java/com/chesslens/OverlayService.kt java/com/chesslens/ConfigFiles.kt res/values/access.xml
-          cd -
-          grep -n "if(true)return" ChessLens/app/src/main/java/com/chesslens/Edition.java
       - name: Compiler
         working-directory: ChessLens
         run: |
